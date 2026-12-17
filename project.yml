@@ -1,0 +1,40 @@
+name: Runaway
+options:
+  bundleIdPrefix: dev.portfolio
+  deploymentTarget:
+    macOS: "14.0"
+packages:
+  RunawayKit:
+    path: RunawayKit
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Runaway:
+    type: application
+    platform: macOS
+    sources: [Runaway]
+    dependencies:
+      - package: RunawayKit
+    info:
+      path: Runaway/Info.plist
+      properties:
+        CFBundleDisplayName: Runaway
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.utilities
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.portfolio.doze
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_HARDENED_RUNTIME: YES
+schemes:
+  Runaway:
+    build:
+      targets:
+        Runaway: all
+    test:
+      targets:
+        - package: RunawayKit/RunawayKitTests
